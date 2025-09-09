@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
+
+<div class="container">
+  <h1>Automated Invoice Generator</h1>
+  <div style="display:flex; gap:16px;">
+    <div style="flex: 1 1 420px;">
+      <app-invoice-form></app-invoice-form>
+    </div>
+    <div style="flex: 1 1 420px;">
+      <app-invoice-list></app-invoice-list>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Create Invoice</h2>
+  <form (ngSubmit)="save()">
+    <div class="row">
+      <div class="flex">
+        <label>Client Name</label>
+        <input [(ngModel)]="invoice.clientName" name="clientName" required />
+      </div>
+      <div class="flex">
+        <label>Client Email</label>
+        <input [(ngModel)]="invoice.clientEmail" name="clientEmail" required />
+      </div>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <div class="flex">
+        <label>Project</label>
+        <input [(ngModel)]="invoice.projectName" name="projectName" />
+      </div>
+      <div style="width:140px;">
+        <label>Tax Rate (%)</label>
+        <input type="number" [(ngModel)]="invoice.taxRate" name="taxRate" />
+      </div>
+    </div>
+
+    <h3 style="margin-top:12px;">Items</h3>
+    <div *ngFor="let item of invoice.items; let i = index" class="row" style="margin-bottom:6px;">
+      <input [(ngModel)]="item.description" name="desc{{i}}" placeholder="Description" class="flex" />
+      <input type="number" [(ngModel)]="item.quantity" name="qty{{i}}" style="width:80px;" />
+      <input type="number" [(ngModel)]="item.unitPrice" name="unit{{i}}" style="width:110px;" />
+      <button type="button" (click)="removeItem(i)">Remove</button>
+    </div>
+    <button type="button" (click)="addItem()">Add Item</button>
+
+    <div style="margin-top:12px;">
+      <button type="submit">Save Invoice</button>
+    </div>
+  </form>
+</div>
+<div class="card">
+  <h2>Invoices</h2>
+  <table>
+    <table>
+    <thead>
+      <tr><th>#</th><th>Client</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let inv of invoices">
+        <td>{{inv.invoiceNumber}}</td>
+        <td>{{inv.clientName}}</td>
+        <td>{{inv.total | number:'1.2-2'}}</td>
+        <td>{{inv.status}}</td>
+        <td>
+          <button (click)="download(inv.id)">Download</button>
+          <button (click)="send(inv.id)">Send</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
